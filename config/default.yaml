@@ -1,0 +1,286 @@
+# =============================================================================
+# Quantitative Portfolio Research Platform — Default Configuration
+# =============================================================================
+#
+# This file contains EVERY parameter used in the strategy pipeline.
+# No magic numbers should exist in the codebase — all values come from here.
+#
+# Each parameter includes:
+#   - Its value
+#   - Its source (which legacy file it was extracted from)
+#   - Justification or rationale (if known)
+#   - Whether it was manually tuned or has theoretical basis
+#
+# Parameters marked [TUNED] were hand-picked during legacy development.
+# Parameters marked [STANDARD] have industry-standard or literature-based values.
+# Parameters marked [ARBITRARY] have no known justification.
+# =============================================================================
+
+# --- Research Configuration ---
+research:
+  question: >
+    Can a manually designed systematic multi-asset portfolio strategy
+    generalize out-of-sample after rigorous scientific validation, and
+    what proportion of its reported in-sample performance can be
+    attributed to overfitting?
+  random_seed: 42
+
+# --- Data Configuration ---
+data:
+  assets:
+    - name: GOLD
+      ticker: "GC=F"               # Gold futures (CME)
+      currency: USD
+    - name: NIFTY
+      ticker: "^NSEI"              # NIFTY 50 Index
+      currency: INR                # Requires FX conversion
+    - name: SPX
+      ticker: "^GSPC"              # S&P 500 Index
+      currency: USD
+  fx:
+    ticker: "INR=X"                # INR per USD
+  date_range:
+    start: "2009-01-01"
+    end: "2024-12-31"
+  source: yfinance
+  # Holdout period — do not use until methodology is finalized
+  holdout:
+    start: "2024-01-01"
+    end: null                      # Extends to latest available data
+
+# --- Risk-Free Rate ---
+# Configurable per user decision. Default is 0 for simplicity.
+# Set to actual Treasury rates for more accurate Sharpe ratios.
+risk_free_rate:
+  default: 0.0                    # Annual rate (0 = excess return over zero)
+  # Alternative: use historical 3-month T-bill rate series
+  source: null                    # Set to file path or "fred" for live data
+
+# --- Indicator Parameters ---
+indicators:
+  rsi:
+    period: 14                    # [STANDARD] Wilder's original RSI period
+    # Source: J. Welles Wilder Jr., "New Concepts in Technical Trading Systems" (1978)
+
+  atr:
+    period: 14                    # [STANDARD] Wilder's original ATR period
+    # Source: Same as RSI. Standard in all technical analysis textbooks.
+    # NOTE: Legacy code computed ATR incorrectly using Close-only data.
+    # Correct ATR requires High, Low, Close (OHLC) data.
+
+  moving_averages:
+    sma_periods: [20, 50, 200]    # [STANDARD] Common MA lookback periods
+    # Source: Widely used in industry. 20=short-term, 50=medium, 200=long-term.
+
+# --- Strategy Parameters ---
+# These are organized by strategy version.
+# V0 parameters are extracted directly from legacy code.
+
+strategies:
+  # =====================================================================
+  # Strategy V0 — Legacy Implementation (Gold)
+  # Source: legacy/high_calmar_strategy.py
+  # =====================================================================
+  v0_gold:
+    asset: GOLD
+    type: momentum_trend
+
+    # Moving averages
+    ma_fast_period: 20              # [TUNED] lookback_periods[0]
+    ma_slow_period: 200             # [TUNED] lookback_periods[2]
+    # NOTE: lookback_periods[1]=50 is defined but never used in the code
+
+    # RSI signal thresholds
+    rsi_period: 14                  # [STANDARD]
+    rsi_oversold: 30                # [STANDARD] Classic RSI threshold
+    rsi_overbought: 70              # [STANDARD] Classic RSI threshold
+
+    # ATR stop-loss
+    atr_period: 14                  # [STANDARD]
+    stop_atr_multiplier: 2.0        # [TUNED] Number of ATRs for stop-loss distance
+
+    # Volatility targeting
+    target_volatility: 0.12         # [TUNED] 12% annualized target vol
+    vol_lookback: 20                # [TUNED] 20-day rolling window for realized vol
+    max_leverage: 2.0               # [TUNED] Maximum position scale factor
+    min_leverage: 0.0               # Implicit in np.clip(leverage, 0, 2)
+
+    # Transaction costs
+    cost_per_leg: 0.0005            # [TUNED] 0.05% per leg (brokerage + tax)
+    # NOTE: Applied as flat percentage of position change, not per-share
+
+  # =====================================================================
+  # Strategy V0 — Legacy Implementation (NIFTY)
+  # Source: legacy/nifty_high_calmar_strategy.py
+  # =====================================================================
+  v0_nifty:
+    asset: NIFTY
+    type: momentum_trend
+
+    # EMAs (not SMAs — different from Gold)
+    ema_fast_period: 8              # [TUNED] Shorter than Gold's MA
+    ema_slow_period: 21             # [TUNED] Much shorter than Gold's 200
+
+    # RSI signal thresholds
+    rsi_period: 14                  # [STANDARD]
+    rsi_oversold: 30                # [STANDARD]
+    rsi_overbought: 70              # [STANDARD]
+
+    # ATR stop-loss
+    atr_period: 14                  # [STANDARD]
+    stop_atr_multiplier: 2.0        # [TUNED]
+
+    # Volatility targeting
+    target_volatility: 0.13         # [TUNED] 13% — different from Gold's 12%
+    vol_lookback: 20                # [TUNED]
+    max_leverage: 2.0               # [TUNED]
+    min_leverage: 0.0
+
+    # Transaction costs
+    cost_per_leg: 0.0005            # [TUNED] Same as Gold
+
+  # =====================================================================
+  # Strategy V0 — Legacy Implementation (SPX — combined_spx_strategies)
+  # Source: legacy/spx_high_calmar_strategy.py, function combined_spx_strategies
+  # WARNING: This strategy contains extensive curve-fitting.
+  # 20+ manually-tuned parameters with no documented justification.
+  # =====================================================================
+  v0_spx:
+    asset: SPX
+    type: multi_factor_combined
+
+    # Trend/Momentum EMAs
+    ema_fast_period: 3              # [ARBITRARY] Very short — likely overfit
+    ema_slow_period: 13             # [ARBITRARY]
+
+    # RSI (mean reversion)
+    rsi_period: 7                   # [ARBITRARY] Non-standard period
+    rsi_oversold: 28                # [ARBITRARY] Non-standard threshold
+    rsi_overbought: 73              # [ARBITRARY] Non-standard threshold
+
+    # Bollinger Bands
+    bb_window: 12                   # [ARBITRARY]
+    bb_std_multiplier: 2.1          # [ARBITRARY] Non-standard (standard is 2.0)
+
+    # Donchian Channel (Breakout)
+    donchian_window: 22             # [TUNED] ~1 month of trading days
+
+    # Volatility
+    vol_window: 10                  # [ARBITRARY] Very short for vol estimation
+    vol_regime_lookback: 40         # [ARBITRARY]
+
+    # Position sizing
+    target_volatility: 0.23         # [ARBITRARY] Aggressive — much higher than Gold/NIFTY
+    position_size_min: 0.6          # [ARBITRARY]
+    position_size_max: 3.2          # [ARBITRARY] Very high cap
+
+    # Signal combination weights (regime-dependent in code, but these are base weights)
+    signal_threshold: 0.33          # [ARBITRARY] Threshold for signal activation
+    weight_trend: 0.42              # [ARBITRARY]
+    weight_mean_reversion: 0.22     # [ARBITRARY]
+    weight_bollinger: 0.17          # [ARBITRARY]
+    weight_breakout: 0.19           # [ARBITRARY]
+    # NOTE: Weights sum to 1.00 — at least this is mathematically consistent
+
+    # ATR stop-loss
+    atr_period: 8                   # [ARBITRARY] Non-standard
+    stop_loss_atr_mult: 1.5         # [ARBITRARY]
+    trailing_stop_atr_mult: 2.5     # [ARBITRARY]
+
+    # Leverage
+    leverage_factor: 1.9            # [ARBITRARY] Applied after position sizing
+    position_clip_min: -1.0         # Clips final position to [-1, 1]
+    position_clip_max: 1.0          # But note: leverage_factor * position_size can exceed 1 before clipping
+
+    # Transaction costs
+    cost_per_leg: 0.0005            # [TUNED] Same as other assets
+
+  # =====================================================================
+  # Strategy V0 — Legacy Implementation (SPX — advanced_spx)
+  # Source: legacy/spx_high_calmar_strategy.py, function advanced_spx_trading_strategy
+  # NOTE: This function exists in the file but combined_spx_strategies is used
+  #       by portfolio_high_calmar.py. Preserved for completeness.
+  # =====================================================================
+  v0_spx_advanced:
+    asset: SPX
+    type: momentum_trend_advanced
+    # (Separate from combined; see legacy code for full parameter set)
+    ema_fast_period: 8
+    ema_slow_period: 21
+    rsi_period: 14
+    atr_period: 14
+    stop_atr_multiplier: 2.0
+    target_volatility: 0.13
+    vol_lookback: 20
+    max_leverage: 2.0
+    cost_per_trade: 0.0005
+    slippage_per_trade: 0.0003      # NOTE: SPX advanced applies separate slippage — inconsistent with others
+
+# --- Portfolio Parameters ---
+# Source: legacy/portfolio_high_calmar.py, function portfolio_allocation
+portfolio:
+  # Momentum scoring
+  momentum_lookbacks_days: [63, 126, 252]   # [STANDARD] ~3, 6, 12 months
+  simple_momentum_weight: 0.5               # [TUNED] Blend weight for simple momentum
+  risk_adjusted_momentum_weight: 0.5         # [TUNED] Blend weight for risk-adjusted momentum
+
+  # Allocation
+  allocation_best: 0.80                     # [TUNED] 80% to best-scoring asset
+  allocation_second: 0.20                   # [TUNED] 20% to second-best (if positive score)
+
+  # Rebalancing
+  rebalance_frequency: "W"                  # [TUNED] Weekly rebalancing
+
+  # Volatility targeting (portfolio level)
+  target_volatility: 0.12                   # [TUNED] 12% annualized
+  vol_lookback_days: 63                     # [TUNED] ~3 months for portfolio vol estimation
+  max_scale: 2.0                            # [TUNED] Maximum vol-targeting scale factor
+
+  # Drawdown management
+  drawdown_stop_threshold: 0.035            # [TUNED] 3.5% — go to cash if breached
+  drawdown_scale_threshold: 0.025           # [TUNED] 2.5% — start scaling down
+  drawdown_scale_sensitivity: 40            # [ARBITRARY] Scaling factor: 1 - (dd - threshold) * 40
+  # NOTE: This sensitivity factor is a magic number. At dd=5%, scale = 1 - (0.05-0.025)*40 = 0.
+  # This means the portfolio goes to zero exposure at 5% drawdown.
+
+  # Transaction costs (portfolio level)
+  transaction_cost: 0.00025                 # [TUNED] 0.025% of turnover
+
+# --- Backtesting Parameters ---
+backtesting:
+  # Train/test split
+  train_end: "2019-12-31"                   # ~11 years training
+  test_start: "2020-01-01"                  # ~5 years testing
+
+  # Walk-forward configuration
+  walk_forward:
+    train_window_years: 5
+    test_window_years: 1
+    step_months: 12                         # Advance by 1 year between windows
+
+  # Benchmarks
+  benchmarks:
+    - name: "buy_and_hold_equal_weight"
+      description: "Equal-weight buy-and-hold across all 3 assets"
+    - name: "buy_and_hold_spx"
+      description: "100% S&P 500 buy-and-hold"
+    - name: "sixty_forty"
+      description: "60% SPX / 40% Gold (classic balanced portfolio)"
+    - name: "risk_parity"
+      description: "Inverse-volatility weighted across all 3 assets"
+
+# --- Analytics Parameters ---
+analytics:
+  rolling_window_days: 252                  # 1-year rolling window for Sharpe/Calmar
+  annualization_factor: 252                 # Trading days per year
+
+# --- Monte Carlo Parameters ---
+monte_carlo:
+  n_simulations: 10000
+  confidence_level: 0.95
+  block_size_days: 21                       # Block bootstrap with ~1 month blocks
+
+# --- Parameter Sensitivity ---
+sensitivity:
+  variation_range: 0.20                     # Test ±20% around default values
+  grid_resolution: 11                       # 11 points per parameter dimension
