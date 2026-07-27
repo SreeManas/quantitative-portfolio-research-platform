@@ -57,7 +57,9 @@ Where $H_t$, $L_t$, $C_t$ are the High, Low, and Close prices at time $t$.
 
 $$\sigma_t = \sqrt{\frac{252}{N} \sum_{i=0}^{N-1} r_{t-i}^2}$$
 
-Where $r_t = \ln(P_t / P_{t-1})$ is the log return (or simple return in the legacy implementation).
+Where $r_t = \ln(P_t / P_{t-1})$ is the log return.
+
+> **V0 vs V1+ implementation note:** The legacy code uses simple returns ($r_t = P_t / P_{t-1} - 1$) via `pct_change()` for volatility estimation. V0 preserves this. V1+ switches to log returns, which are more appropriate for annualization (log returns are additive over time, simple returns are not). The difference is small for daily returns but matters for multi-day aggregations.
 
 ---
 

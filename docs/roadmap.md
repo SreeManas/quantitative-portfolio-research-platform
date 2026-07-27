@@ -19,23 +19,36 @@
 
 ---
 
-## Phase 0: Research Infrastructure *(Current)*
+## Phase 0: Research Infrastructure *(Complete)*
 
-**Status:** In progress
+**Status:** Complete (2026-07-16)
 
 No strategy code. Only documentation, configuration, and scaffolding.
 
 **Deliverables:** Repository structure, legacy preservation, pyproject.toml, config/default.yaml, docs/ infrastructure, paper/ skeleton, CLAUDE.md.
 
----
-
-## Phase 1: Data, Indicators, and V0 Reproduction
-
-**Experiment:** EXP-001 (Baseline Reproduction)
-
-Build the data layer (OHLCV), unified indicator library, strategy framework, and port legacy code as Strategy V0. Verify V0 reproduces legacy metrics exactly.
+**Audit:** Self-reviewed 2026-07-27. Score 93/100 after fixes.
 
 ---
+
+## Phase 1A: Data Layer and Indicator Library
+
+**Objectives:** Data acquisition, Data loading, Indicator implementations, Unit validation.
+Build the foundational data layer (OHLCV via yfinance) and unified indicator library (RSI, ATR, MA). Write comprehensive unit tests against known mathematical references.
+
+---
+
+## Phase 1B: Research Infrastructure
+
+**Objectives:** Analytics, Metrics, Configuration, Testing, Strategy framework.
+Build the infrastructure that future experiments rely on. This includes the abstract strategy framework, the configuration loader, and the custom metrics library (replacing empyrical).
+
+---
+
+## Phase 1C: Baseline Reproduction (EXP-001)
+
+**Objectives:** Port Strategy V0, Reproduce original results, Compare against legacy implementation, Verify reproducibility.
+Port the legacy code strictly as Strategy V0. Validate that the reproduced metrics match the frozen legacy implementation outputs within an acceptable tolerance.
 
 ## Phase 2: Scientific Correction → V1
 

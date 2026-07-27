@@ -10,7 +10,7 @@
 
 *[To be written after EXP-002 and EXP-003 are complete.]*
 
-We investigate the extent to which a manually-designed systematic multi-asset momentum strategy — originally reporting a Calmar ratio of 5.65 and Sharpe ratio of 2.37 over a 15-year backtest period — suffers from in-sample overfitting. By systematically correcting data errors (incorrect ATR computation from Close-only data), removing look-ahead bias (full-sample normalization in momentum scoring), and applying walk-forward validation, we decompose the reported performance into genuine and illusory components. Our results suggest that [findings to be reported].
+We investigate how the reported historical performance of a manually-designed systematic multi-asset momentum strategy — which originally reported a Calmar ratio of 5.65 and Sharpe ratio of 2.37 over a 15-year backtest period — degrades as sources of backtesting bias are progressively removed. By systematically correcting data errors (incorrect ATR computation from Close-only data), removing look-ahead bias (full-sample normalization in momentum scoring), and applying rigorous walk-forward validation, we empirically decompose the reported performance into genuine predictive edge versus artifacts of overfitting and methodological flaws. Our results suggest that [findings to be reported].
 
 ---
 
@@ -20,11 +20,11 @@ We investigate the extent to which a manually-designed systematic multi-asset mo
 
 The development of systematic trading strategies often follows a dangerous workflow: parameters are tuned until historical metrics look impressive, and the resulting backtest is presented as evidence of strategy quality. This process conflates in-sample optimization with out-of-sample prediction, producing strategies that appear robust but fail in live trading.
 
-This paper takes a different approach. Rather than presenting a strategy and claiming its metrics prove effectiveness, we take an existing strategy with strong reported metrics and systematically investigate how much of that performance is real versus how much is an artifact of overfitting, data errors, and methodological flaws.
+This paper takes a different approach. Rather than presenting a strategy and claiming its metrics prove effectiveness, we take an existing strategy with exceptionally strong reported metrics and systematically investigate how its reported performance changes as sources of backtesting bias are progressively removed. This allows us to decompose the performance into genuine edge versus artifacts of overfitting.
 
 ### 1.2 Research Question
 
-> Can a manually designed systematic multi-asset portfolio strategy generalize out-of-sample after rigorous scientific validation, and what proportion of its reported in-sample performance can be attributed to overfitting?
+> How does reported historical performance of a manually-designed systematic multi-asset portfolio strategy degrade as sources of backtesting bias (data errors, look-ahead bias, and in-sample optimization) are progressively removed through rigorous scientific validation?
 
 ### 1.3 Contributions
 
@@ -33,9 +33,11 @@ This paper takes a different approach. Rather than presenting a strategy and cla
 3. We provide a reproducible framework for stress-testing systematic strategies through walk-forward validation, parameter sensitivity analysis, and Monte Carlo simulation
 4. We report results honestly, including any degradation in performance after methodological corrections
 
-### 1.4 Paper Organization
+### 1.4 Paper Organization and Conventions
 
-Section 2 reviews related work on overfitting in systematic strategies. Section 3 describes the original strategy and its reported metrics. Section 4 presents our methodology for decomposing performance. Section 5 reports results across four strategy versions (V0–V3). Section 6 discusses implications and limitations. Section 7 concludes.
+Section 2 reviews related work on overfitting in systematic strategies. Section 3 describes the original strategy and its reported metrics. Section 4 presents our methodology for decomposing performance. Section 5 reports results across four strategy versions (V0–V3). Section 6 discusses implications and limitations. Section 7 concludes. 
+
+*(Note on Figures: All plots generated dynamically by the experimental pipeline are stored in `paper/figures/generated/`, while publication-edited versions are stored in `paper/figures/manual/`.)*
 
 ---
 

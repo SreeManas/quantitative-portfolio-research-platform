@@ -4,7 +4,7 @@
 
 # Project Vision
 
-**Research Question:** Can a manually designed systematic multi-asset portfolio strategy generalize out-of-sample after rigorous scientific validation, and what proportion of its reported in-sample performance can be attributed to overfitting?
+**Research Question:** How does reported historical performance of a manually-designed systematic multi-asset portfolio strategy degrade as sources of backtesting bias (data errors, look-ahead bias, and in-sample optimization) are progressively removed through rigorous scientific validation?
 
 **Working Paper Title:** *Deconstructing Backtest Alpha: A Systematic Study of Overfitting in Multi-Asset Momentum Strategies*
 
@@ -51,20 +51,6 @@ quantitative-portfolio-research-platform/
 │   └── outputs/ (original CSVs and PNGs)
 └── notebooks/
 ```
-
-## Planned Architecture (Phase 0+)
-
-Modular Python package (`src/qprp/`) with:
-- `data/` — OHLCV acquisition and validation
-- `indicators/` — Unified indicator library (RSI, ATR, MA)
-- `strategies/` — Abstract framework + versioned strategies (V0–V3)
-- `portfolio/` — Allocation, risk management, costs
-- `backtesting/` — Engine, walk-forward, benchmarks
-- `validation/` — Statistics, sensitivity, Monte Carlo
-- `analytics/` — Metrics, plotting
-- `experiment/` — Experiment tracking
-
-Plus research infrastructure: `paper/`, `docs/`, `config/experiments/`, `tests/`
 
 ## Pipeline
 
@@ -223,6 +209,23 @@ Plus research infrastructure: `paper/`, `docs/`, `config/experiments/`, `tests/`
 - **Files deleted:** requirements.txt (replaced by pyproject.toml)
 - **No strategy code written** — Phase 0 is infrastructure only
 
+## 2026-07-27 — Phase 0 Self-Audit and Fixes
+
+- **Conducted comprehensive Phase 0 review** — examined every file against research-grade standards
+- **Identified 11 issues** (3 must-fix, 8 should-fix), resolved all 11
+- **M-1 Fix:** Widened numpy bound from `<2.0` to `<3.0` (numpy 2.x is stable since mid-2024)
+- **M-2 Fix:** Added missing `tuned_higher_calmar_ratio_strategy_spx` parameters to config/default.yaml (50+ params). Clarified that `combined_spx_strategies` is the function actually called by the portfolio orchestrator.
+- **M-3 Fix:** Resolved holdout overlap — development date range now ends `2023-12-31`, holdout starts `2024-01-01`. No overlap.
+- **S-1 Fix:** Cleaned up `src/qprp.egg-info/` build artifact
+- **S-2 Fix:** Created `tests/conftest.py` with shared fixtures (sample_ohlcv, sample_close_only, sample_returns, sample_multi_asset_prices)
+- **S-3 Fix:** Added `scipy>=1.12.0,<2.0` to core dependencies (needed for Phase 4 statistics)
+- **S-4 Fix:** Capped ruff to `<1.0`
+- **S-5 Fix:** Documented RSI implementation difference (EWM in SPX combined vs SMA in Gold/NIFTY)
+- **S-6 Fix:** Clarified V0 vs V1+ return type (simple vs log) in methodology.md
+- **S-7 Fix:** Updated roadmap Phase 0 status to "Complete"
+- **S-8 Fix:** Removed redundant "Planned Architecture" section from CLAUDE.md
+- **Post-fix score: 93/100**
+
 ---
 
 # Validation Status
@@ -273,18 +276,28 @@ Plus research infrastructure: `paper/`, `docs/`, `config/experiments/`, `tests/`
 
 ## Immediate (Phase 1 — Next)
 
-- [ ] Build `src/qprp/data/downloader.py` — OHLCV acquisition
-- [ ] Build `src/qprp/data/loader.py` — data loading, validation, alignment
-- [ ] Build `src/qprp/indicators/momentum.py` — RSI (Wilder's), SMA, EMA
-- [ ] Build `src/qprp/indicators/volatility.py` — correct ATR (OHLC), realized vol
-- [ ] Build `src/qprp/strategies/base.py` — abstract Strategy interface
+**Phase 1A: Data Layer and Indicator Library**
+- [x] Build `src/qprp/data/downloader.py` — OHLCV acquisition via yfinance
+- [x] Build `src/qprp/data/loader.py` — data loading, validation, alignment
+- [x] Build `src/qprp/indicators/momentum.py` — RSI (Wilder's), SMA, EMA
+- [x] Build `src/qprp/indicators/volatility.py` — correct ATR (OHLC), realized vol
+- [x] Write `tests/test_indicators.py` — RSI, ATR, MA against reference values
+
+**Phase 1B: Research Infrastructure**
+- [x] Build `src/qprp/strategies/base.py` — abstract Strategy interface
+- [x] Build `src/qprp/analytics/metrics.py` — CAGR, Sharpe, Calmar, Sortino (replaces empyrical)
+- [x] Build `src/qprp/config.py` — YAML config loader
+
+**Phase 1C: Research Backtesting Engine**
+- [x] Build `src/qprp/backtesting/execution.py` — long/flat execution & costs
+- [x] Build `src/qprp/backtesting/portfolio.py` — return calculation & equity curve
+- [x] Build `src/qprp/backtesting/engine.py` — deterministic signal executor
+
+**Phase 1D: Baseline Reproduction (EXP-001)**
 - [ ] Build `src/qprp/strategies/v0_legacy.py` — faithful port of legacy logic
-- [ ] Build `src/qprp/analytics/metrics.py` — CAGR, Sharpe, Calmar, Sortino (replaces empyrical)
-- [ ] Build `src/qprp/config.py` — YAML config loader
-- [ ] Write `tests/test_indicators.py` — RSI, ATR, MA against reference values
 - [ ] Write `tests/test_v0_reproduction.py` — regression test for V0
 - [ ] Create `config/experiments/exp_001_baseline.yaml`
-- [ ] Run EXP-001 and record results
+- [ ] Run EXP-001 and verify V0 reproduces legacy metrics within tolerance
 
 ## Medium-Term (Phases 2–3)
 

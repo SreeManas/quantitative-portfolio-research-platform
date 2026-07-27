@@ -41,9 +41,11 @@ data:
     ticker: "INR=X"                # INR per USD
   date_range:
     start: "2009-01-01"
-    end: "2024-12-31"
+    end: "2023-12-31"              # Development period ends here
   source: yfinance
-  # Holdout period — do not use until methodology is finalized
+  # Holdout period — do not use until methodology is finalized (RD-013)
+  # This data is EXCLUDED from all development, tuning, and walk-forward validation.
+  # It is used ONCE at the very end for final uncontaminated evaluation.
   holdout:
     start: "2024-01-01"
     end: null                      # Extends to latest available data
@@ -142,8 +144,12 @@ strategies:
   # =====================================================================
   # Strategy V0 — Legacy Implementation (SPX — combined_spx_strategies)
   # Source: legacy/spx_high_calmar_strategy.py, function combined_spx_strategies
+  # STATUS: THIS IS THE FUNCTION USED BY portfolio_high_calmar.py (line 46)
   # WARNING: This strategy contains extensive curve-fitting.
   # 20+ manually-tuned parameters with no documented justification.
+  # NOTE ON RSI: This function uses EWM-based RSI (ewm().mean()),
+  #   unlike Gold/NIFTY which use SMA-based RSI (rolling().mean()).
+  #   V0 must preserve this difference.
   # =====================================================================
   v0_spx:
     asset: SPX
@@ -215,6 +221,56 @@ strategies:
     max_leverage: 2.0
     cost_per_trade: 0.0005
     slippage_per_trade: 0.0003      # NOTE: SPX advanced applies separate slippage — inconsistent with others
+
+  # =====================================================================
+  # Strategy V0 — Legacy Implementation (SPX — tuned_higher_calmar)
+  # Source: legacy/spx_high_calmar_strategy.py, function tuned_higher_calmar_ratio_strategy_spx
+  # STATUS: NOT USED by portfolio_high_calmar.py. Exists in file but never called.
+  # Preserved for completeness — may be useful for comparison experiments.
+  # =====================================================================
+  v0_spx_tuned_higher:
+    asset: SPX
+    type: multi_factor_tuned
+    # EMAs (4 moving averages, more than combined)
+    ema_periods: [4, 12, 30, 90]      # [ARBITRARY] Four EMA spans
+    # RSI (EWM-based, different period and thresholds from combined)
+    rsi_period: 6                      # [ARBITRARY] Non-standard
+    rsi_oversold: 23                   # [ARBITRARY]
+    rsi_overbought: 78                 # [ARBITRARY]
+    # Donchian Channel
+    donchian_window: 30                # [ARBITRARY] Longer than combined's 22
+    # Volatility
+    vol_window: 8                      # [ARBITRARY] Shorter than combined's 10
+    vol_regime_lookback: 40            # [ARBITRARY] Same as combined
+    # Position sizing
+    target_volatility: 0.22            # [ARBITRARY] Slightly lower than combined's 0.23
+    position_size_min: 0.7             # [ARBITRARY]
+    position_size_max: 4.0             # [ARBITRARY] Higher cap than combined's 3.2
+    # Regime-dependent signal weights
+    weight_momentum_low_vol: 0.65      # [ARBITRARY]
+    weight_momentum_high_vol: 0.18     # [ARBITRARY]
+    weight_mean_reversion_low_vol: 0.15  # [ARBITRARY]
+    weight_mean_reversion_high_vol: 0.60 # [ARBITRARY]
+    weight_breakout_low_vol: 0.25      # [ARBITRARY]
+    weight_breakout_high_vol: 0.67     # [ARBITRARY]
+    signal_threshold: 0.32             # [ARBITRARY]
+    # ATR stop-loss (momentum-dependent)
+    atr_period: 8                      # [ARBITRARY]
+    stop_loss_atr_mult_momentum: 1.6   # [ARBITRARY] Tighter for momentum signals
+    stop_loss_atr_mult_other: 1.1      # [ARBITRARY]
+    trailing_stop_atr_mult_high_prob: 2.0  # [ARBITRARY]
+    trailing_stop_atr_mult_other: 1.1  # [ARBITRARY]
+    # Leverage
+    leverage_factor: 1.8               # [ARBITRARY]
+    position_clip_min: -1.0
+    position_clip_max: 1.0
+    # Risk scaling
+    max_consecutive_losses: 2          # [ARBITRARY]
+    loss_risk_factor: 0.4              # [ARBITRARY]
+    high_probability_multiplier: 2.0   # [ARBITRARY]
+    normal_multiplier: 1.05            # [ARBITRARY]
+    # Transaction costs
+    cost_per_leg: 0.0005               # [TUNED]
 
 # --- Portfolio Parameters ---
 # Source: legacy/portfolio_high_calmar.py, function portfolio_allocation
