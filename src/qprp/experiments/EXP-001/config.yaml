@@ -1,0 +1,20 @@
+experiment:
+  id: "EXP-001"
+  name: "Baseline Legacy Strategy Reproduction"
+  description: "Reproducing the legacy high calmar portfolio strategy using the new framework."
+
+data:
+  start_date: "2009-01-01"
+  end_date: "2024-12-31"
+
+backtest:
+  initial_capital: 1.0
+  transaction_cost: 0.00025
+  slippage: 0.0
+
+strategy:
+  name: "legacy_strategy"
+  params:
+    target_vol: 0.12
+    max_drawdown: 0.025
+    dd_stop: 0.035
