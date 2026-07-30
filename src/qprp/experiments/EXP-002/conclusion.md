@@ -38,49 +38,58 @@ Bonferroni correction applied: αᵢ = 0.05 / 3 = 0.0167.
 | B: RiskAdj  | -2.0884 | 0.0371  | YES      | NO                | 836     | 46.7%    |
 | C: Hybrid   | -1.7731 | 0.0766  | NO       | NO                | 836     | 47.4%    |
 
-The negative t-statistics for all three variants indicate that momentum rotation
-strategies on average *underperformed* the equal-weight benchmark on a weekly basis.
-
 ## Conclusion
 
 **HYPOTHESIS NOT SUPPORTED.**
 
-All three momentum variants delivered lower absolute returns and worse risk-adjusted
-metrics than the equal-weight buy-and-hold benchmark across 2009–2024.
+### What this experiment demonstrated
 
-The t-tests confirm this: all t-statistics are negative, meaning momentum rotation
-produced negative *average* excess returns relative to equal-weight in every variant.
-Variant B (risk-adjusted) reaches raw significance (p = 0.037) but in the wrong
-direction—it significantly *underperformed* the benchmark. After Bonferroni
-correction, no variant rejects the null at α = 0.0167.
+In this specific experiment — three assets (GOLD, NIFTY, SPX), a 2009–2024 daily
+dataset, weekly rebalancing, 25 bps transaction costs, and an equal-weight
+buy-and-hold benchmark with no rebalancing costs — all three momentum scoring
+variants produced lower returns and worse risk-adjusted metrics than the benchmark
+across every measured dimension.
 
-The momentum signal, in isolation, lacks demonstrable positive predictive power for
-relative asset selection in this three-asset universe (GOLD, NIFTY, SPX) over the
-full 2009–2024 period.
+All three t-statistics are negative. This means momentum rotation produced negative
+average weekly excess returns relative to equal-weight over the 836-week test period.
+After Bonferroni correction, no variant rejects the null (H₀: mean excess = 0) at
+α = 0.0167. Variant B reaches raw significance (p = 0.037), but in the direction of
+underperformance, not outperformance.
 
-## Root Cause Analysis
+Under these specific conditions, the momentum scoring mechanism did not produce
+positive excess returns over the equal-weight benchmark after transaction costs.
 
-Three possible explanations:
+### What this experiment did not demonstrate
 
-1. **Asset Universe Too Small / Low Dispersion.** Cross-sectional momentum requires
-   sufficient dispersion in asset returns to add value over equal-weight. With three
-   assets spanning very different regimes (commodities, EM equities, US equities),
-   equal-weight naturally captures diversification premium that momentum often misses
-   by concentrating in the recent winner.
+This experiment does not establish that momentum signals are without value in general.
+The test was limited to three assets, one 15-year window, one rebalance frequency,
+and one benchmark construction. The result cannot be generalised beyond these
+conditions.
 
-2. **Strong US Equity Bull Market.** SPX dominated 2009–2024. An equal-weight
-   portfolio continuously captured ~33% of this outperformance. Momentum rotation
-   frequently over-allocated to GOLD or NIFTY based on lagged signals, missing SPX
-   upside in persistent trending regimes.
+Specifically, this experiment did not test:
 
-3. **Transaction Costs Erode Already-Thin Alpha.** Weekly rebalancing with a 25 bps
-   round-trip cost on a three-asset portfolio with frequent regime changes depletes
-   any potential alpha from signal-driven allocation.
+- A larger or more diverse asset universe with greater cross-sectional return dispersion.
+- Alternative rebalance frequencies (monthly, quarterly).
+- A rebalanced equal-weight benchmark (which would have incurred its own costs).
+- Sub-period performance across distinct market regimes.
 
-## Implication for Future Experiments
+### Limitations
 
-The finding that the momentum signal adds no value in isolation rules out the signal
-quality as a sufficient condition for strategy performance. Future experiments should
-investigate whether extending the asset universe increases cross-sectional dispersion
-sufficient for momentum to outperform, or whether alternative signal formulations
-produce positive excess returns.
+1. **Asset universe size.** Three assets provide limited cross-sectional opportunity
+   for signal-driven selection. Equal-weight may represent a structurally stronger
+   baseline in a small-universe setting regardless of signal quality.
+
+2. **Benchmark asymmetry.** The equal-weight benchmark never rebalances and incurs
+   zero transaction costs. This construction favours the benchmark when active
+   strategies generate frequent weekly turnover.
+
+3. **Single time period.** The 2009–2024 window includes a persistent US equity
+   bull market. Performance of the benchmark or the strategies may differ materially
+   over other time periods.
+
+### Next Steps
+
+A well-scoped follow-on experiment would vary one condition at a time: either
+expanding the asset universe to test whether greater cross-sectional dispersion
+changes the result, or using a rebalanced equal-weight benchmark to equalise
+transaction cost treatment between the benchmark and the strategies under test.
