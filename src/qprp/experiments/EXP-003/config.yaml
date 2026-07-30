@@ -1,0 +1,38 @@
+experiment:
+  id: "EXP-003"
+  name: "Portfolio Construction Isolation"
+  description: >
+    Evaluates whether portfolio construction methodology produces statistically
+    distinguishable performance outcomes when the underlying hybrid momentum
+    signal, asset universe, rebalance schedule, and transaction cost regime
+    are held constant.
+
+data:
+  start_date: "2009-01-01"
+  end_date: "2024-12-31"
+
+backtest:
+  initial_capital: 1.0
+  transaction_cost: 0.00025
+  slippage: 0.0
+
+strategy:
+  signal: "HybridMomentumStrategy"   # Fixed: identical to EXP-002 Variant C
+  assets: ["GOLD", "NIFTY", "SPX"]
+  rebalance_freq: "W"
+  # No volatility scaling. No drawdown stops. No leverage.
+
+construction_methods:
+  - name: "EWP"
+    description: "Equal-Weight Positive"
+  - name: "80_20"
+    description: "80/20 Top-Two (Baseline from EXP-002)"
+  - name: "Top1"
+    description: "Top-One Concentrated"
+
+statistics:
+  alpha: 0.05
+  n_comparisons: 3
+  bonferroni_alpha: 0.0167    # alpha / n_comparisons
+  n_benchmark_comparisons: 3
+  bonferroni_alpha_bench: 0.0167   # alpha / n_benchmark_comparisons

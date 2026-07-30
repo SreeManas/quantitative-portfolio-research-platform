@@ -1,0 +1,103 @@
+{
+    "metrics": {
+        "Benchmark": {
+            "Total Return": 4.101565504387002,
+            "CAGR": 0.11389850121832157,
+            "Ann Volatility": 0.12439021174463065,
+            "Sharpe Ratio": 0.9295526629358903,
+            "Sortino Ratio": 1.3395860435967155,
+            "Max Drawdown": 0.26607398898854395,
+            "Calmar Ratio": 0.42807078456370856
+        },
+        "EWP": {
+            "Total Return": 2.257336890036056,
+            "CAGR": 0.08130536284127632,
+            "Ann Volatility": 0.1264383425406918,
+            "Sharpe Ratio": 0.6815936686169559,
+            "Sortino Ratio": 0.9690006880815663,
+            "Max Drawdown": 0.2978844477161735,
+            "Calmar Ratio": 0.27294262411022097
+        },
+        "80_20": {
+            "Total Return": 1.57199078156405,
+            "CAGR": 0.0645285490106895,
+            "Ann Volatility": 0.13745290335096408,
+            "Sharpe Ratio": 0.523862608842633,
+            "Sortino Ratio": 0.7272885309775318,
+            "Max Drawdown": 0.31596507128963935,
+            "Calmar Ratio": 0.20422684300929378
+        },
+        "Top1": {
+            "Total Return": 0.7559746809968291,
+            "CAGR": 0.03797192087641288,
+            "Ann Volatility": 0.16099721933306288,
+            "Sharpe Ratio": 0.3122216222121227,
+            "Sortino Ratio": 0.42936513297049544,
+            "Max Drawdown": 0.43509644697530203,
+            "Calmar Ratio": 0.08727242233391147
+        }
+    },
+    "pairwise_tests": {
+        "EWP_vs_80_20": {
+            "t_stat": 0.7591,
+            "p_value_raw": 0.448,
+            "mean_diff": 0.000254,
+            "ci_95_low": -0.000401,
+            "ci_95_high": 0.000908,
+            "n_weeks": 836,
+            "sig_bonf": false
+        },
+        "EWP_vs_Top1": {
+            "t_stat": 1.3587,
+            "p_value_raw": 0.1746,
+            "mean_diff": 0.000654,
+            "ci_95_low": -0.00029,
+            "ci_95_high": 0.001598,
+            "n_weeks": 836,
+            "sig_bonf": false
+        },
+        "80_20_vs_Top1": {
+            "t_stat": 2.1422,
+            "p_value_raw": 0.0325,
+            "mean_diff": 0.000401,
+            "ci_95_low": 3.4e-05,
+            "ci_95_high": 0.000767,
+            "n_weeks": 836,
+            "sig_bonf": false
+        }
+    },
+    "benchmark_tests_supplementary": {
+        "EWP": {
+            "t_stat": -1.7053,
+            "p_value_raw": 0.0885,
+            "mean_excess": -0.000544,
+            "ci_95_low": -0.001168,
+            "ci_95_high": 8.1e-05,
+            "n_weeks": 836,
+            "sig_bonf": false
+        },
+        "80_20": {
+            "t_stat": -1.7731,
+            "p_value_raw": 0.0766,
+            "mean_excess": -0.000797,
+            "ci_95_low": -0.001678,
+            "ci_95_high": 8.4e-05,
+            "n_weeks": 836,
+            "sig_bonf": false
+        },
+        "Top1": {
+            "t_stat": -2.0842,
+            "p_value_raw": 0.0374,
+            "mean_excess": -0.001198,
+            "ci_95_low": -0.002324,
+            "ci_95_high": -7.1e-05,
+            "n_weeks": 836,
+            "sig_bonf": false
+        }
+    },
+    "statistical_parameters": {
+        "bonferroni_alpha": 0.0167,
+        "bonferroni_alpha_bench": 0.0167,
+        "n_comparisons": 3
+    }
+}
