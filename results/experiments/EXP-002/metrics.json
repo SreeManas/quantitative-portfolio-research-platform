@@ -1,0 +1,70 @@
+{
+    "benchmark": {
+        "Total Return": 4.101565504387002,
+        "CAGR": 0.11389850121832157,
+        "Ann Volatility": 0.12439021174463065,
+        "Sharpe Ratio": 0.9295526629358903,
+        "Sortino Ratio": 1.3395860435967155,
+        "Max Drawdown": 0.26607398898854395,
+        "Calmar Ratio": 0.42807078456370856
+    },
+    "variants": {
+        "A_Simple": {
+            "metrics": {
+                "Total Return": 2.6593410359979397,
+                "CAGR": 0.08966702342499322,
+                "Ann Volatility": 0.13695016651137512,
+                "Sharpe Ratio": 0.6957467596065441,
+                "Sortino Ratio": 0.9790795237675392,
+                "Max Drawdown": 0.2952306476540977,
+                "Calmar Ratio": 0.30371854730356507
+            },
+            "t_test": {
+                "t_stat": -0.8301,
+                "p_value": 0.4067,
+                "n_weeks": 836
+            },
+            "hit_rate": 0.4749
+        },
+        "B_RiskAdj": {
+            "metrics": {
+                "Total Return": 1.1394357645942264,
+                "CAGR": 0.05163196975162543,
+                "Ann Volatility": 0.1268024574121303,
+                "Sharpe Ratio": 0.46064372571925066,
+                "Sortino Ratio": 0.6311331310631366,
+                "Max Drawdown": 0.2630380443303021,
+                "Calmar Ratio": 0.19629088211585902
+            },
+            "t_test": {
+                "t_stat": -2.0884,
+                "p_value": 0.0371,
+                "n_weeks": 836
+            },
+            "hit_rate": 0.4665
+        },
+        "C_Hybrid": {
+            "metrics": {
+                "Total Return": 1.57199078156405,
+                "CAGR": 0.0645285490106895,
+                "Ann Volatility": 0.13745290335096408,
+                "Sharpe Ratio": 0.523862608842633,
+                "Sortino Ratio": 0.7272885309775318,
+                "Max Drawdown": 0.31596507128963935,
+                "Calmar Ratio": 0.20422684300929378
+            },
+            "t_test": {
+                "t_stat": -1.7731,
+                "p_value": 0.0766,
+                "n_weeks": 836
+            },
+            "hit_rate": 0.4737
+        }
+    },
+    "statistical_parameters": {
+        "alpha": 0.05,
+        "bonferroni_alpha": 0.0167,
+        "n_comparisons": 3
+    },
+    "conclusion": "PARTIALLY SUPPORTED. At least one variant is significant at raw alpha (0.05) but not at the Bonferroni-corrected threshold (0.0167). Evidence is weak; results may reflect a Type I error."
+}

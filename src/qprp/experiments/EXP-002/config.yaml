@@ -1,0 +1,27 @@
+experiment:
+  id: "EXP-002"
+  name: "Momentum Signal Isolation"
+  description: >
+    Tests whether the momentum scoring mechanism produces a statistically
+    significant asset selection signal in isolation from volatility scaling
+    and drawdown stops. Three scoring variants are compared against an
+    equal-weight buy-and-hold benchmark.
+
+data:
+  start_date: "2009-01-01"
+  end_date: "2024-12-31"
+
+backtest:
+  initial_capital: 1.0
+  transaction_cost: 0.00025
+  slippage: 0.0
+
+strategy:
+  assets: ["GOLD", "NIFTY", "SPX"]
+  rebalance_freq: "W"
+  # No volatility targeting, no drawdown stops.
+
+statistics:
+  alpha: 0.05
+  bonferroni_n: 3
+  bonferroni_alpha: 0.0167   # alpha / bonferroni_n
