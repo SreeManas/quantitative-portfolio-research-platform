@@ -1,0 +1,95 @@
+{
+    "all_pass": true,
+    "files": {
+        "metrics.json": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "934d3351b9e69483c6773e307cdc84563f89e8a9d4c6dafb2b1592790ca85071",
+            "sha256_run2": "934d3351b9e69483c6773e307cdc84563f89e8a9d4c6dafb2b1592790ca85071"
+        },
+        "regression.json": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "9819d56c0dd475f04ef51f774b78d1701dce1510b809d55114851b75af59d83a",
+            "sha256_run2": "9819d56c0dd475f04ef51f774b78d1701dce1510b809d55114851b75af59d83a"
+        },
+        "ttest_results.json": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "5ba832cd12a6b5f795ad206eaea509b0b684449905421551de47b7fc765b6ce6",
+            "sha256_run2": "5ba832cd12a6b5f795ad206eaea509b0b684449905421551de47b7fc765b6ce6"
+        },
+        "returns_Benchmark.csv": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "c4549597f498ea28e68fe320caad5d47757d2d44203f25cccb88046f15cf2716",
+            "sha256_run2": "c4549597f498ea28e68fe320caad5d47757d2d44203f25cccb88046f15cf2716"
+        },
+        "figure1_cost_performance.png": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "dd78bfc0049bb7e9c57f901b0f3e745e62c2cefc963543470dc432a8ed44fc13",
+            "sha256_run2": "dd78bfc0049bb7e9c57f901b0f3e745e62c2cefc963543470dc432a8ed44fc13"
+        },
+        "figure2_sharpe_vs_cost.png": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "8c1611f0a6e15cb0194cab0ad3375ce5a8b40b23908e63f87bf2bc41a45e51ed",
+            "sha256_run2": "8c1611f0a6e15cb0194cab0ad3375ce5a8b40b23908e63f87bf2bc41a45e51ed"
+        },
+        "returns_tc_0bps.csv": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "e2994b4de680929047938e7b35cf0ee651c3acf335da0b4e8b5aab95e12027ba",
+            "sha256_run2": "e2994b4de680929047938e7b35cf0ee651c3acf335da0b4e8b5aab95e12027ba"
+        },
+        "returns_tc_5bps.csv": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "b7d8b56d08d80e8f34159cf1a636f396acbeb38de53343dc42fe3fd78f5b54e3",
+            "sha256_run2": "b7d8b56d08d80e8f34159cf1a636f396acbeb38de53343dc42fe3fd78f5b54e3"
+        },
+        "returns_tc_10bps.csv": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "937592015601461c1fdaa5fea86c1da93ccc0747085d710fa5143a7aa4edbe88",
+            "sha256_run2": "937592015601461c1fdaa5fea86c1da93ccc0747085d710fa5143a7aa4edbe88"
+        },
+        "returns_tc_15bps.csv": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "8b2288bfc1fbe355d00e42e6358cd7a2723ad5ef8deeb9122393db8cfac2f134",
+            "sha256_run2": "8b2288bfc1fbe355d00e42e6358cd7a2723ad5ef8deeb9122393db8cfac2f134"
+        },
+        "returns_tc_20bps.csv": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "146f8c60695f1e7de44a17744e8d93514fa159c6bfb5218a42b857688a1247d6",
+            "sha256_run2": "146f8c60695f1e7de44a17744e8d93514fa159c6bfb5218a42b857688a1247d6"
+        },
+        "returns_tc_25bps.csv": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "374a699699478982b96abf45421b6c282cd7da4e96a81a6c325cf498ccb4a7a3",
+            "sha256_run2": "374a699699478982b96abf45421b6c282cd7da4e96a81a6c325cf498ccb4a7a3"
+        },
+        "returns_tc_30bps.csv": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "089f9f82383004a985896762f252ed86ab56fff24a0885ff07c4986b317766b2",
+            "sha256_run2": "089f9f82383004a985896762f252ed86ab56fff24a0885ff07c4986b317766b2"
+        },
+        "returns_tc_40bps.csv": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "ec3a490ab141e76348f8710d1cb523efd717ff091099486974a3e6306d411ab2",
+            "sha256_run2": "ec3a490ab141e76348f8710d1cb523efd717ff091099486974a3e6306d411ab2"
+        },
+        "returns_tc_50bps.csv": {
+            "status": "PASS",
+            "match": true,
+            "sha256_run1": "e8b1abf2547a0f7aee81b793f4c0c9b8214387c0fc0b951573053d2c1f87d2b4",
+            "sha256_run2": "e8b1abf2547a0f7aee81b793f4c0c9b8214387c0fc0b951573053d2c1f87d2b4"
+        }
+    }
+}

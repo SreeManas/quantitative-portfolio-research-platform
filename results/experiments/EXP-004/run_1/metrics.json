@@ -1,0 +1,103 @@
+{
+    "benchmark": {
+        "Total Return": 4.101565504387002,
+        "CAGR": 0.11389850121832157,
+        "Ann Volatility": 0.12439021174463065,
+        "Sharpe Ratio": 0.9295526629358903,
+        "Sortino Ratio": 1.3395860435967155,
+        "Max Drawdown": 0.26607398898854395,
+        "Calmar Ratio": 0.42807078456370856
+    },
+    "sweep": {
+        "tc_0bps": {
+            "tc_bps": 0,
+            "Total Return": 1.6859654342877453,
+            "CAGR": 0.06758831151228106,
+            "Ann Volatility": 0.13744483712451083,
+            "Sharpe Ratio": 0.5447708451987887,
+            "Sortino Ratio": 0.7570741388010496,
+            "Max Drawdown": 0.30712500386926667,
+            "Calmar Ratio": 0.22006775957925998
+        },
+        "tc_5bps": {
+            "tc_bps": 5,
+            "Total Return": 1.462822037207462,
+            "CAGR": 0.061476687967073174,
+            "Ann Volatility": 0.1374666762704698,
+            "Sharpe Ratio": 0.5029359468930642,
+            "Sortino Ratio": 0.6975398079576701,
+            "Max Drawdown": 0.32469468825861264,
+            "Calmar Ratio": 0.18933690691640837
+        },
+        "tc_10bps": {
+            "tc_bps": 10,
+            "Total Return": 1.2581051902190978,
+            "CAGR": 0.05539659738701097,
+            "Ann Volatility": 0.1375113346192807,
+            "Sharpe Ratio": 0.46103781975252056,
+            "Sortino Ratio": 0.6381618931196058,
+            "Max Drawdown": 0.34182795867009313,
+            "Calmar Ratio": 0.1620598783157923
+        },
+        "tc_15bps": {
+            "tc_bps": 15,
+            "Total Return": 1.0703024959922822,
+            "CAGR": 0.049347894409955684,
+            "Ann Volatility": 0.13757878994946848,
+            "Sharpe Ratio": 0.4190974410598575,
+            "Sortino Ratio": 0.5789597843754934,
+            "Max Drawdown": 0.3585354301671991,
+            "Calmar Ratio": 0.13763742787412345
+        },
+        "tc_20bps": {
+            "tc_bps": 20,
+            "Total Return": 0.8980249344306661,
+            "CAGR": 0.04333043426648797,
+            "Ann Volatility": 0.1376690087507091,
+            "Sharpe Ratio": 0.3771357997772167,
+            "Sortino Ratio": 0.5199579373852028,
+            "Max Drawdown": 0.3748274650606445,
+            "Calmar Ratio": 0.11560101194686308
+        },
+        "tc_25bps": {
+            "tc_bps": 25,
+            "Total Return": 0.73999685952462,
+            "CAGR": 0.03734407277779472,
+            "Ann Volatility": 0.13778194630685148,
+            "Sharpe Ratio": 0.33517384436338366,
+            "Sortino Ratio": 0.4611795262456324,
+            "Max Drawdown": 0.39071417879782444,
+            "Calmar Ratio": 0.09557900584180863
+        },
+        "tc_30bps": {
+            "tc_bps": 30,
+            "Total Return": 0.5950468022426412,
+            "CAGR": 0.03138866635356008,
+            "Ann Volatility": 0.13791754680628596,
+            "Sharpe Ratio": 0.29323243105637153,
+            "Sortino Ratio": 0.4026522423387393,
+            "Max Drawdown": 0.40620544571802275,
+            "Calmar Ratio": 0.07727288416352072
+        },
+        "tc_40bps": {
+            "tc_bps": 40,
+            "Total Return": 0.3401656976944636,
+            "CAGR": 0.019570147267113258,
+            "Ann Volatility": 0.1382564587596535,
+            "Sharpe Ratio": 0.20949388991144408,
+            "Sortino Ratio": 0.2864704254497837,
+            "Max Drawdown": 0.436039964539418,
+            "Calmar Ratio": 0.04488154494688323
+        },
+        "tc_50bps": {
+            "tc_bps": 50,
+            "Total Return": 0.12578871359003996,
+            "CAGR": 0.007873739974980198,
+            "Ann Volatility": 0.1386850820582004,
+            "Sharpe Ratio": 0.12608327375258507,
+            "Sortino Ratio": 0.17166276213026171,
+            "Max Drawdown": 0.4644054046015326,
+            "Calmar Ratio": 0.016954453796109447
+        }
+    }
+}

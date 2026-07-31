@@ -1,0 +1,43 @@
+{
+    "experiment": {
+        "id": "EXP-004",
+        "name": "Transaction Cost Sensitivity",
+        "description": "Determines whether the EXP-002 conclusion \u2014 that the hybrid momentum signal underperforms the equal-weight benchmark \u2014 remains valid across the full range of plausible transaction cost assumptions, or whether the finding is dependent on the specific cost parameter chosen.\n"
+    },
+    "data": {
+        "start_date": "2009-01-01",
+        "end_date": "2024-12-31"
+    },
+    "backtest": {
+        "initial_capital": 1.0,
+        "slippage": 0.0
+    },
+    "strategy": {
+        "signal": "HybridMomentumStrategy",
+        "construction": "80/20 Top-Two",
+        "assets": [
+            "GOLD",
+            "NIFTY",
+            "SPX"
+        ],
+        "rebalance_freq": "W"
+    },
+    "sweep": {
+        "transaction_cost_bps": [
+            0,
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            40,
+            50
+        ],
+        "consistency_check_bps": 25
+    },
+    "statistics": {
+        "regression_target_1": "CAGR",
+        "regression_target_2": "mean_weekly_excess_return"
+    }
+}

@@ -1,0 +1,83 @@
+{
+    "tc_0bps": {
+        "tc_bps": 0,
+        "t_stat": -1.658284,
+        "p_value_raw": 0.097636,
+        "mean_excess": -0.00074525,
+        "ci_95_low": -0.0016261,
+        "ci_95_high": 0.00013559,
+        "n_weeks": 836
+    },
+    "tc_5bps": {
+        "tc_bps": 5,
+        "t_stat": -1.887613,
+        "p_value_raw": 0.059424,
+        "mean_excess": -0.00084892,
+        "ci_95_low": -0.00173039,
+        "ci_95_high": 3.255e-05,
+        "n_weeks": 836
+    },
+    "tc_10bps": {
+        "tc_bps": 10,
+        "t_stat": -2.116014,
+        "p_value_raw": 0.034639,
+        "mean_excess": -0.00095258,
+        "ci_95_low": -0.00183493,
+        "ci_95_high": -7.023e-05,
+        "n_weeks": 836
+    },
+    "tc_15bps": {
+        "tc_bps": 15,
+        "t_stat": -2.343295,
+        "p_value_raw": 0.019348,
+        "mean_excess": -0.00105625,
+        "ci_95_low": -0.00193972,
+        "ci_95_high": -0.00017277,
+        "n_weeks": 836
+    },
+    "tc_20bps": {
+        "tc_bps": 20,
+        "t_stat": -2.569272,
+        "p_value_raw": 0.010364,
+        "mean_excess": -0.00115991,
+        "ci_95_low": -0.00204477,
+        "ci_95_high": -0.00027506,
+        "n_weeks": 836
+    },
+    "tc_25bps": {
+        "tc_bps": 25,
+        "t_stat": -2.793763,
+        "p_value_raw": 0.005329,
+        "mean_excess": -0.00126358,
+        "ci_95_low": -0.00215006,
+        "ci_95_high": -0.0003771,
+        "n_weeks": 836
+    },
+    "tc_30bps": {
+        "tc_bps": 30,
+        "t_stat": -3.016592,
+        "p_value_raw": 0.002634,
+        "mean_excess": -0.00136724,
+        "ci_95_low": -0.0022556,
+        "ci_95_high": -0.00047889,
+        "n_weeks": 836
+    },
+    "tc_40bps": {
+        "tc_bps": 40,
+        "t_stat": -3.456594,
+        "p_value_raw": 0.000575,
+        "mean_excess": -0.00157457,
+        "ci_95_low": -0.00246741,
+        "ci_95_high": -0.00068174,
+        "n_weeks": 836
+    },
+    "tc_50bps": {
+        "tc_bps": 50,
+        "t_stat": -3.888007,
+        "p_value_raw": 0.000109,
+        "mean_excess": -0.0017819,
+        "ci_95_low": -0.00268019,
+        "ci_95_high": -0.00088362,
+        "n_weeks": 836
+    }
+}

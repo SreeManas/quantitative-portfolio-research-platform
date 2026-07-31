@@ -1,0 +1,25 @@
+{
+    "regression_1_cagr_vs_tc": {
+        "x_label": "Transaction Cost (bps)",
+        "y_label": "CAGR",
+        "slope": -0.00119469,
+        "intercept": 0.06736467,
+        "r_squared": 0.999939,
+        "p_value": 0.0,
+        "std_err": 3.53e-06
+    },
+    "regression_2_mean_excess_vs_tc": {
+        "x_label": "Transaction Cost (bps)",
+        "y_label": "Mean Weekly Excess Return",
+        "slope": -2.073e-05,
+        "intercept": -0.00074525,
+        "r_squared": 1.0,
+        "p_value": 0.0,
+        "std_err": 0.0
+    },
+    "breakeven": {
+        "breakeven_exists": false,
+        "breakeven_bps_interpolated": null,
+        "note": "Strategy underperforms benchmark at all tested cost levels including tc=0. No breakeven exists within the tested range."
+    }
+}
